@@ -35,6 +35,10 @@ El contrato, los ejemplos de Retrofit y las reglas de seguridad estan en `docs/m
 
 ## Instalacion local con XAMPP
 
+**Forma rapida (Windows):** enciende MySQL en XAMPP y haz doble clic en `iniciar-local.cmd`. Crea la base, instala dependencias, prepara las tablas y abre http://127.0.0.1:8000.
+
+Forma manual:
+
 1. Crea la base de datos vita_guia_laravel con charset utf8mb4.
 2. Copia .env.example como .env y configura MariaDB, APP_URL, ADMIN_EMAIL y ADMIN_PASSWORD.
 3. Ejecuta:
