@@ -1,10 +1,17 @@
 # Cambios de Vita Guía v2
 
-Esta rama (`codex/vita-guia-v2`) es la versión principal. La etiqueta git `antes-de-laravel` marca su estado antes de traer las funciones de la versión Laravel (`codex/laravel-production`).
+Esta rama (`codex/vita-guia-v2`) es la versión principal. El commit `689208d` es su estado **antes** de traer las funciones de la versión Laravel (`codex/laravel-production`). Todo lo que viene después de ese commit es el **después**.
 
-Para ver la versión anterior: `git checkout antes-de-laravel`.
+Para ver la versión anterior: `git checkout 689208d`.
 
-## Después de `antes-de-laravel`
+Para ponerle además la etiqueta `antes-de-laravel` (desde tu PC):
+
+```
+git tag -a antes-de-laravel 689208d -m "Antes de traer Laravel"
+git push origin antes-de-laravel
+```
+
+## Después de `689208d`
 
 ### Pendiente
 - Editor de productos desde el panel (hoy están fijos en `app/portal-content.ts`).
