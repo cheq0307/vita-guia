@@ -35,7 +35,7 @@ El contrato, los ejemplos de Retrofit y las reglas de seguridad estan en `docs/m
 
 ## Instalacion local con XAMPP
 
-**Forma rapida (Windows):** enciende MySQL en XAMPP y haz doble clic en `iniciar-local.cmd`. Crea la base, instala dependencias, prepara las tablas y abre http://127.0.0.1:8000.
+**Forma rapida (Windows, Laragon o XAMPP):** pulsa "Start All" en Laragon (o enciende MySQL en XAMPP) y haz doble clic en `iniciar-local.cmd`. Crea la base, instala dependencias, prepara las tablas y abre http://127.0.0.1:8000.
 
 Forma manual:
 

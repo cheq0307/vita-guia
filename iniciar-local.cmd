@@ -3,20 +3,26 @@ setlocal
 cd /d "%~dp0"
 title Vita Guia
 
-rem === Rutas de XAMPP (cambialas si instalaste XAMPP en otro lugar) ===
-set "XAMPP=C:\xampp"
-set "PHP=%XAMPP%\php\php.exe"
-set "MYSQL=%XAMPP%\mysql\bin\mysql.exe"
+rem === Busca PHP y MySQL: primero en el PATH (terminal de Laragon), luego Laragon y XAMPP ===
+set "PHP=" & set "MYSQL="
+for /f "delims=" %%i in ('where php 2^>nul') do if not defined PHP set "PHP=%%i"
+for /f "delims=" %%i in ('where mysql 2^>nul') do if not defined MYSQL set "MYSQL=%%i"
+if not defined PHP for /d %%d in ("C:\laragon\bin\php\*") do if exist "%%d\php.exe" set "PHP=%%d\php.exe"
+if not defined MYSQL for /d %%d in ("C:\laragon\bin\mysql\*") do if exist "%%d\bin\mysql.exe" set "MYSQL=%%d\bin\mysql.exe"
+if not defined PHP if exist "C:\xampp\php\php.exe" set "PHP=C:\xampp\php\php.exe"
+if not defined MYSQL if exist "C:\xampp\mysql\bin\mysql.exe" set "MYSQL=C:\xampp\mysql\bin\mysql.exe"
 
-if not exist "%PHP%" (
-  echo No encontre PHP en %PHP%. Ajusta la variable XAMPP en este archivo.
+if not defined PHP (
+  echo No encontre PHP. Abre este archivo desde la terminal de Laragon.
   pause & exit /b 1
 )
+echo PHP:   %PHP%
+echo MySQL: %MYSQL%
 
-echo [1/5] Creando base de datos vita_guia_laravel (MySQL de XAMPP debe estar encendido)...
+echo [1/5] Creando base de datos vita_guia_laravel (MySQL debe estar encendido en Laragon/XAMPP)...
 "%MYSQL%" -u root -e "CREATE DATABASE IF NOT EXISTS vita_guia_laravel CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 if errorlevel 1 (
-  echo No pude conectar con MySQL. Enciendelo desde el panel de XAMPP.
+  echo No pude conectar con MySQL. Pulsa "Start All" en Laragon (o enciende MySQL en XAMPP).
   pause & exit /b 1
 )
 
