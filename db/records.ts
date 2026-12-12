@@ -29,6 +29,10 @@ export class VitaRepository {
     const row = await this.statement('SELECT * FROM advisors WHERE token = ? AND active = 1 LIMIT 1', [token]).first();
     return row ? advisor(row) : null;
   }
+  async findActiveAdvisorById(id:number) {
+    const row = await this.statement('SELECT * FROM advisors WHERE id = ? AND active = 1 LIMIT 1', [id]).first();
+    return row ? advisor(row) : null;
+  }
   async toggleAdvisor(id:number) {
     const row = await this.statement('UPDATE advisors SET active = CASE WHEN active = 1 THEN 0 ELSE 1 END WHERE id = ? RETURNING *', [id]).first();
     return row ? advisor(row) : null;

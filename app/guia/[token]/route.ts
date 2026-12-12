@@ -6,6 +6,8 @@ import { GUIDE_COOKIE, GUIDE_VISIT_SECONDS, createGuideVisit, hasGuideVisit } fr
 import { catalogSearch, isPortalSection, portalHref } from '../../portal-navigation';
 import {videoHref,videoFilter} from '../../videos/policy';
 import { guideMessages } from '../../GuideUnavailable';
+import { findActiveAdvisorById } from '../../../db/advisors';
+import { escapeHtml, renewalContact, renewalText } from '../../renewal-contact';
 export const dynamic='force-dynamic';
 
 export async function GET(request:Request,{params}:{params:Promise<{token:string}>}) {
@@ -23,7 +25,10 @@ export async function GET(request:Request,{params}:{params:Promise<{token:string
   const access=existingVisit?{status:'active' as const,link:current}:await openAccessLink(token);
   if(access.status!=='active') {
     const [title,detail]=guideMessages[access.status];
-    return new Response(`<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${title} | Vita Guía</title><body style="margin:0;background:#f7f8f4;color:#18211d;font:18px/1.6 Arial,sans-serif"><main style="max-width:560px;margin:18vh auto;padding:24px;text-align:center"><p style="color:#1c6b52;font-weight:bold">Vita Guía</p><h1>${title}</h1><p>${detail}</p></main></body></html>`,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}});
+    const advisorId=access.link?.advisorId;
+    const contact=renewalContact(access.status,advisorId==null?null:await findActiveAdvisorById(advisorId));
+    const body=contact?`<p>${escapeHtml(renewalText(contact))}</p><p><a href="${escapeHtml(contact.href)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;padding:12px 22px;border-radius:6px;background:#1c6b52;color:#fff;font-weight:bold;text-decoration:none">Pedir un enlace nuevo por WhatsApp</a></p>`:`<p>${detail}</p>`;
+    return new Response(`<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${title} | Vita Guía</title><body style="margin:0;background:#f7f8f4;color:#18211d;font:18px/1.6 Arial,sans-serif"><main style="max-width:560px;margin:18vh auto;padding:24px;text-align:center"><p style="color:#1c6b52;font-weight:bold">Vita Guía</p><h1>${title}</h1>${body}</main></body></html>`,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}});
   }
   if(!existingVisit)cookieStore.set(GUIDE_COOKIE,createGuideVisit(token,access.link.expiresAt,secret),{httpOnly:true,sameSite:'lax',secure:process.env.COOKIE_SECURE==='true',path:basePath,maxAge:Math.max(1,Math.min(GUIDE_VISIT_SECONDS,Math.floor((Date.parse(access.link.expiresAt)-Date.now())/1000)))});
   const product=products.find(p=>p.id===requested.get('producto'));

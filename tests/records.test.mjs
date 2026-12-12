@@ -58,3 +58,14 @@ test('atomic opening respects limits under simultaneous requests, expiry and mis
     assert.equal(await repo.peekAccessLink('missing'), null);
   } finally { sqlite.close(); }
 });
+
+test('busca asesores activos por id para ofrecer su contacto', async () => {
+  const { repo, sqlite } = setup();
+  try {
+    const a = await repo.createAdvisor('Ana', '246 111 2233');
+    assert.equal((await repo.findActiveAdvisorById(a.id)).name, 'Ana');
+    await repo.toggleAdvisor(a.id);
+    assert.equal(await repo.findActiveAdvisorById(a.id), null);
+    assert.equal(await repo.findActiveAdvisorById(99999), null);
+  } finally { sqlite.close(); }
+});

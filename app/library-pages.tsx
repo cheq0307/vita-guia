@@ -1,7 +1,8 @@
 import { cookies } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
 import { requireAdminPage } from './admin-session';
-import { findAdvisorByToken } from '../db/advisors';
+import { findActiveAdvisorById, findAdvisorByToken } from '../db/advisors';
+import { renewalContact } from './renewal-contact';
 import { peekAccessLink } from '../db/access-links';
 import { products } from './portal-content';
 import { productHref } from './product-catalog';
@@ -37,7 +38,7 @@ export async function customerLibrary(token:string,section:string,search:Library
   const link=await peekAccessLink(token);
   if(!link)return <GuideUnavailable status="missing"/>;
   if(link.revoked)return <GuideUnavailable status="revoked"/>;
-  if(Date.parse(link.expiresAt)<=Date.now())return <GuideUnavailable status="expired"/>;
+  if(Date.parse(link.expiresAt)<=Date.now())return <GuideUnavailable status="expired" contact={renewalContact('expired',link.advisorId==null?null:await findActiveAdvisorById(link.advisorId))}/>;
   const selectedProduct=selectedProductOr404(productId);
   const basePath='/guia/'+encodeURIComponent(token);
   const visit=(await cookies()).get(GUIDE_COOKIE)?.value;
