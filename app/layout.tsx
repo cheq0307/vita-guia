@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "localhost:3000";
   const protocol = requestHeaders.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
   const image = `${protocol}://${host}/og.png`;
-  const title = "Vita Guía v2 | Tu biblioteca de bienestar";
+  const title = "Vita Guía | Tu biblioteca de bienestar";
   const description = "Productos, rutinas, videos y respuestas en una guia privada y sencilla.";
   return { title, description, openGraph:{ title, description, images:[image] }, twitter:{ card:"summary_large_image", title, description, images:[image] } };
 }

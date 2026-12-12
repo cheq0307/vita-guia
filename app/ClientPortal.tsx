@@ -25,7 +25,7 @@ export function ClientPortal({basePath,section='inicio',query='',page=1,recipien
 
   return <main className={`portal-shell portal-v2 ${section==='chat'?'chat-page':''}`} data-version="2.0.0"><a className="skip-link" href="#portal-content">Ir al contenido</a>
     <header className="topbar">
-      <a className="brand" href={portalHref(basePath,'inicio')} aria-label="Vita Guía inicio"><span className="brand-mark">V</span><span>Vita Guía <small className="version-badge">v2</small></span></a>
+      <a className="brand" href={portalHref(basePath,'inicio')} aria-label="Vita Guía inicio"><span className="brand-mark">V</span><span>Vita Guía</span></a>
       <div className={showAdminLogout?'topbar-actions admin-preview-actions':'topbar-actions'}>
         {workspaceLink&&<a className="workspace-link workspace-link-outline" href={workspaceLink.href}><ArrowLeft size={18} aria-hidden="true"/>{workspaceLink.label}</a>}
         {showAdminLogout&&<LogoutButton/>}
